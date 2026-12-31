@@ -1,5 +1,7 @@
 package site.lagnaatelier.app.ui.reading
 
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -64,6 +66,11 @@ fun DashaTimeline(
         stringResource(R.string.dasha_timeline_now, planetName(current.lord)),
     )
 
+    /* A bar carries the whole name only when it fits with room either side, at the phone's text size. */
+    val measurer = rememberTextMeasurer()
+    val nameStyle = MaterialTheme.typography.labelMedium
+    val density = LocalDensity.current
+
     Column(modifier.semantics { contentDescription = description }) {
         BoxWithConstraints(Modifier.fillMaxWidth().height(34.dp)) {
             visible.forEach { period ->
@@ -84,9 +91,11 @@ fun DashaTimeline(
                     contentAlignment = Alignment.Center,
                 ) {
                     if (barWidth >= 20.dp) {
+                        val name = planetName(period.lord)
+                        val nameWidth = with(density) { measurer.measure(name, nameStyle, maxLines = 1).size.width.toDp() }
                         Text(
-                            if (barWidth < 44.dp) planetAbbreviation(period.lord) else planetName(period.lord),
-                            style = MaterialTheme.typography.labelMedium,
+                            if (barWidth < nameWidth + 10.dp) planetAbbreviation(period.lord) else name,
+                            style = nameStyle,
                             color = if (isCurrent) CardWhite else Ink,
                             maxLines = 1,
                             overflow = TextOverflow.Clip,

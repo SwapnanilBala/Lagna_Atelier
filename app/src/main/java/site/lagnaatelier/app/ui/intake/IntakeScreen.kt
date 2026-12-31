@@ -1,5 +1,8 @@
 package site.lagnaatelier.app.ui.intake
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import site.lagnaatelier.app.ui.components.TileRow
+import site.lagnaatelier.app.ui.components.ChipRow
 import java.util.Locale
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.material3.DatePickerDefaults
@@ -13,7 +16,6 @@ import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -149,7 +151,7 @@ fun IntakeScreen(
                                 imeAction = ImeAction.Next,
                             ),
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TileRow {
                             ValueTile(
                                 label = stringResource(R.string.intake_date),
                                 value = draft.date?.dayMonthYear() ?: stringResource(R.string.intake_choose),
@@ -215,6 +217,7 @@ internal fun RowScope.ValueTile(label: String, value: String, filled: Boolean, o
     Column(
         Modifier
             .weight(1f)
+            .fillMaxHeight()
             .clip(shape)
             .background(CardWhite)
             .border(1.dp, if (filled) Ink else Hairline, shape)
@@ -250,10 +253,7 @@ private fun TimeKnowledge(draft: AppViewModel.IntakeDraft) {
         }
         if (!draft.knowsTime) {
             CardLabel(stringResource(R.string.intake_estimate_label))
-            Row(
-                Modifier.horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
+            ChipRow {
                 listOf(
                     TimeAccuracy.Morning to R.string.intake_estimate_morning,
                     TimeAccuracy.Afternoon to R.string.intake_estimate_afternoon,
@@ -400,7 +400,7 @@ internal fun utcOffset(minutes: Int): String {
 private fun BirthSexPanel(draft: AppViewModel.IntakeDraft) {
     Panel {
         Text(stringResource(R.string.birth_sex_label), style = MaterialTheme.typography.titleMedium)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ChipRow {
             listOf(
                 BirthSex.Female to R.string.birth_sex_female,
                 BirthSex.Male to R.string.birth_sex_male,
@@ -418,13 +418,13 @@ private fun TraditionPanel(draft: AppViewModel.IntakeDraft) {
     Panel {
         Text(stringResource(R.string.intake_tradition), style = MaterialTheme.typography.titleMedium)
         CardLabel(stringResource(R.string.intake_ayanamsha))
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ChipRow {
             Traditions.Ayanamsha.entries.forEach { option ->
                 LiquidChip(stringResource(option.nameRes), selected = draft.ayanamsha == option, onClick = { draft.ayanamsha = option })
             }
         }
         CardLabel(stringResource(R.string.intake_houses))
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ChipRow {
             Traditions.HouseSystem.entries.forEach { option ->
                 LiquidChip(stringResource(option.nameRes), selected = draft.houses == option, onClick = { draft.houses = option })
             }

@@ -1,6 +1,7 @@
 package site.lagnaatelier.app.ui.timing
 
-import androidx.compose.foundation.horizontalScroll
+import site.lagnaatelier.app.ui.components.TileRow
+import site.lagnaatelier.app.ui.components.ChipRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -116,7 +117,7 @@ internal fun CompatibilityScreen(
                     label = stringResource(R.string.compat_their_name),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Next),
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TileRow {
                     ValueTile(
                         label = stringResource(R.string.intake_date),
                         value = partner.date?.dayMonthYear() ?: stringResource(R.string.intake_choose),
@@ -217,7 +218,7 @@ private fun PartnerTime(partner: PartnerDraft) {
         }
         if (!partner.knowsTime) {
             CardLabel(stringResource(R.string.intake_estimate_label))
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ChipRow {
                 listOf(
                     TimeAccuracy.Morning to R.string.intake_estimate_morning,
                     TimeAccuracy.Afternoon to R.string.intake_estimate_afternoon,
@@ -269,7 +270,7 @@ private fun CompatibilityResultView(result: CompatibilityResult, readings: Perio
         Text(stringResource(R.string.compat_score_caption), style = MaterialTheme.typography.bodySmall, color = Muted)
 
         /* What the score is made of, counted from the same lists the tabs show in full. */
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        TileRow {
             FlatTile(
                 stringResource(R.string.compat_balance),
                 stringResource(R.string.compat_supportive_count, result.supportive),

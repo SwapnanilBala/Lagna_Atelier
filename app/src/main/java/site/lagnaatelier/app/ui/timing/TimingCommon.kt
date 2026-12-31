@@ -1,5 +1,6 @@
 package site.lagnaatelier.app.ui.timing
 
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -131,12 +132,13 @@ internal fun RowScope.FlatTile(label: String, value: String, meta: String) {
     Column(
         Modifier
             .weight(1f)
+            .fillMaxHeight()
             .background(Canvas, shape)
             .padding(horizontal = 12.dp, vertical = 11.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         CardLabel(label)
-        Text(value, style = MaterialTheme.typography.titleSmall, maxLines = 1)
+        Text(value, style = MaterialTheme.typography.titleSmall)
         Meta(meta)
     }
 }
