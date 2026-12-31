@@ -1,5 +1,7 @@
 package site.lagnaatelier.app.ui.reading
 
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -88,6 +90,10 @@ fun SouthIndianChart(
             .semantics { contentDescription = description },
     ) {
         val cell = maxWidth / 4
+        /* When larger text leaves a name no room in its cell, every cell takes the short form. */
+        val measurer = rememberTextMeasurer()
+        val nameRoom = with(LocalDensity.current) { (cell - 12.dp).toPx() }
+        val fullNames = names.values.all { measurer.measure(it, LiquidType.gridLabel, maxLines = 1).size.width <= nameRoom }
 
         Sign.entries.forEach { sign ->
             val (col, row) = southIndianCell(sign)
@@ -102,7 +108,7 @@ fun SouthIndianChart(
                     .padding(horizontal = 6.dp, vertical = 5.dp),
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text(names.getValue(sign), style = LiquidType.gridLabel, color = if (isAsc) CardWhite else Muted, maxLines = 1)
+                Text(if (fullNames) names.getValue(sign) else signAbbreviation(sign), style = LiquidType.gridLabel, color = if (isAsc) CardWhite else Muted, maxLines = 1)
                 Text(
                     if (isAsc) listOf(ascLabel, bodies).filter { it.isNotEmpty() }.joinToString(" ") else bodies,
                     style = MaterialTheme.typography.titleMedium.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize * 0.84f),

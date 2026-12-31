@@ -1,5 +1,7 @@
 package site.lagnaatelier.app.ui.account
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import site.lagnaatelier.app.ui.components.TileRow
 import site.lagnaatelier.app.ui.components.NavRoom
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -222,7 +224,7 @@ private fun FrontCard(
             }
             IconCircle(AccountIcons.Bin, stringResource(R.string.saved_delete_button, details.name), onAskDelete)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        TileRow {
             Tile(stringResource(R.string.saved_rising), signName(chart.ascendant), chart.risingDegree())
             Tile(
                 stringResource(R.string.saved_moon),
@@ -251,6 +253,7 @@ private fun RowScope.Tile(label: String, value: String, meta: String) {
     Column(
         Modifier
             .weight(1f)
+            .fillMaxHeight()
             .background(CardWhite, shape)
             .border(1.dp, Hairline, shape)
             .padding(horizontal = 12.dp, vertical = 11.dp),

@@ -1,5 +1,9 @@
 package site.lagnaatelier.app.ui.components
 
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.wrapContentSize
@@ -221,6 +225,33 @@ fun LiquidChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: M
             maxLines = 1,
         )
     }
+}
+
+/**
+ * A set of chips to choose from. They wrap onto another line when the row is
+ * full, so none is ever cut off at the card's edge.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ChipRow(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    FlowRow(
+        modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) { content() }
+}
+
+/**
+ * Tiles side by side, all as tall as the tallest: when one's text wraps, the
+ * others keep level with it. Each tile fills the height (fillMaxHeight).
+ */
+@Composable
+fun TileRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
+    Row(
+        modifier.fillMaxWidth().height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        content = content,
+    )
 }
 
 /** A text field on a white ground, hairline at rest and ink when focused. */

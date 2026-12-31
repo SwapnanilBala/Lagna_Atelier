@@ -17,6 +17,17 @@ val googleWebClientId: String = providers.gradleProperty("lagna.googleWebClientI
         }
     }
 
+/*
+ * The release signing key. It never lives in the repo: tools/create-release-key.ps1
+ * makes the keystore outside it and writes these four properties to
+ * ~/.gradle/gradle.properties, where the password stays on this machine.
+ * Without them a release build still works, unsigned, as before.
+ */
+fun releaseProperty(name: String): String? =
+    providers.gradleProperty("lagna.release.$name").orNull?.trim()?.takeIf { it.isNotEmpty() }
+
+val releaseStoreFile: String? = releaseProperty("storeFile")
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -40,8 +51,20 @@ android {
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
     }
 
+    signingConfigs {
+        if (releaseStoreFile != null) {
+            create("release") {
+                storeFile = file(releaseStoreFile)
+                storePassword = releaseProperty("storePassword")
+                keyAlias = releaseProperty("keyAlias")
+                keyPassword = releaseProperty("keyPassword") ?: releaseProperty("storePassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")

@@ -1,8 +1,8 @@
 package site.lagnaatelier.app.ui.timing
 
+import site.lagnaatelier.app.ui.components.TileRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -41,7 +41,7 @@ private fun Year(year: YearChart) {
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TileRow {
                 FlatTile(stringResource(R.string.timing_year_rising), signName(year.rising), formatDegree(year.risingDegree))
                 FlatTile(
                     stringResource(R.string.timing_year_lord),
@@ -56,7 +56,7 @@ private fun Year(year: YearChart) {
                     ),
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TileRow {
                 FlatTile(
                     stringResource(R.string.timing_year_muntha),
                     signName(year.munthaSign),

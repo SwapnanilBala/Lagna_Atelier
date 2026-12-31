@@ -1,13 +1,12 @@
 package site.lagnaatelier.app.ui.timing
 
+import site.lagnaatelier.app.ui.components.ChipRow
 import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
@@ -57,13 +56,7 @@ internal fun MuhurtaPanel(holder: TimingHolder, onRetry: () -> Unit) {
 
 @Composable
 private fun ActivityChips(selected: MuhurtaActivity, onSelect: (MuhurtaActivity) -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
+    ChipRow(Modifier.selectableGroup()) {
         MuhurtaActivity.entries.forEach { activity ->
             val on = activity == selected
             LiquidChip(

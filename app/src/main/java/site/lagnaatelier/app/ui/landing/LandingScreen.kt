@@ -1,5 +1,6 @@
 package site.lagnaatelier.app.ui.landing
 
+import androidx.compose.ui.platform.LocalDensity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -74,6 +75,7 @@ import site.lagnaatelier.app.ui.theme.LagnaAtelierTheme
 import site.lagnaatelier.app.ui.theme.LiquidType
 import site.lagnaatelier.app.ui.theme.Muted
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LandingScreen(
     today: TodaySky?,
@@ -126,10 +128,12 @@ fun LandingScreen(
             ProofRow(Modifier.padding(horizontal = 20.dp))
         }
 
-        Row(
+        /* The two go one under the other when larger text leaves no room for both on a line. */
+        FlowRow(
             Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             GoogleSignIn(signedInAs, onSignIn)
             GhostChip(stringResource(R.string.landing_saved), onClick = onOpenSaved)
@@ -168,45 +172,78 @@ private fun LanguageChip() {
     }
 }
 
+/* Marks inside a disc of fixed size stay in proportion to it, so larger phone text never spills over the edge. */
+@Composable
+private fun discText(size: Dp) = with(LocalDensity.current) { size.toSp() }
+
 @Composable
 private fun MoonDisc() {
     Box(Modifier.size(28.dp).background(Ink, CircleShape), contentAlignment = Alignment.Center) {
-        Text("☽", color = CardWhite, fontSize = 15.sp)
+        Text("☽", color = CardWhite, fontSize = discText(15.dp), lineHeight = discText(20.dp))
     }
 }
 
+/* The gap between the cluster's cards, across and down. */
+private val ClusterGap = 12.dp
+
+/* The narrowest a card reads well at with the phone's text at its normal size. */
+private val ClusterMinColumn = 150.dp
+
 /*
- * Three cards over the glow, overlapping the way the reference's do. Placed
- * by measure rather than fixed offsets: with the phone's text made larger the
- * cards grow, the third moves down to clear the first, and the cluster grows
- * to hold them all, so nothing runs into the line under it.
+ * Three cards over the glow, which never overlap: today's sky with the chapter
+ * under it on the left, the traditions as tall as both on the right. The
+ * columns share the page's margins and its width, so they fit any phone. When
+ * larger text or a narrow screen leaves a column too tight to read, the cards
+ * go one under another at full width instead.
  */
 @Composable
 private fun CardCluster(today: TodaySky?, todayUnavailable: Boolean) {
     Layout(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
         content = {
             Glow(Modifier.fillMaxSize())
             ClusterCards(today, todayUnavailable)
         },
     ) { measurables, constraints ->
-        val loose = constraints.copy(minWidth = 0, minHeight = 0)
-        val today = measurables[1].measure(loose)
-        val traditions = measurables[2].measure(loose)
-        val now = measurables[3].measure(loose)
-        val todayTop = 22.dp.roundToPx()
-        val traditionsTop = 112.dp.roundToPx()
-        val nowTop = maxOf(188.dp.roundToPx(), todayTop + today.height + 14.dp.roundToPx())
-        val bottom = maxOf(todayTop + today.height, traditionsTop + traditions.height, nowTop + now.height)
-        val height = maxOf(300.dp.roundToPx(), bottom + 18.dp.roundToPx())
+        val (glow, todayCard, traditionsCard) = measurables
+        val nowCard = measurables[3]
         val width = constraints.maxWidth
+        val gap = ClusterGap.roundToPx()
+        val top = 22.dp.roundToPx()
+        val foot = 18.dp.roundToPx()
         val glowTop = 6.dp.roundToPx()
-        val glow = measurables[0].measure(Constraints.fixed(width, height - glowTop))
-        layout(width, height) {
-            glow.place(0, glowTop)
-            today.place(0, todayTop)
-            traditions.place(width - traditions.width, traditionsTop)
-            now.place(16.dp.roundToPx(), nowTop)
+        val column = (width - gap) / 2
+        val sideBySide = column >= ClusterMinColumn.toPx() * fontScale.coerceAtLeast(1f)
+
+        if (sideBySide) {
+            val right = width - gap - column
+            val todayHeight = todayCard.minIntrinsicHeight(column)
+            val nowHeight = nowCard.minIntrinsicHeight(column)
+            val height = maxOf(todayHeight + gap + nowHeight, traditionsCard.minIntrinsicHeight(right))
+            val sky = todayCard.measure(Constraints.fixed(column, todayHeight))
+            /* The left column's last card takes up any difference, so both columns end on one line. */
+            val now = nowCard.measure(Constraints.fixed(column, height - todayHeight - gap))
+            val traditions = traditionsCard.measure(Constraints.fixed(right, height))
+            val total = top + height + foot
+            val light = glow.measure(Constraints.fixed(width, total - glowTop))
+            layout(width, total) {
+                light.place(0, glowTop)
+                sky.placeRelative(0, top)
+                now.placeRelative(0, top + todayHeight + gap)
+                traditions.placeRelative(column + gap, top)
+            }
+        } else {
+            val cards = listOf(todayCard, nowCard, traditionsCard).map { it.measure(Constraints.fixedWidth(width)) }
+            val total = top + cards.sumOf { it.height } + gap * (cards.size - 1) + foot
+            val light = glow.measure(Constraints.fixed(width, total - glowTop))
+            layout(width, total) {
+                light.place(0, glowTop)
+                var y = top
+                cards.forEach { card ->
+                    card.placeRelative(0, y)
+                    y += card.height + gap
+                }
+            }
         }
     }
 }
@@ -216,7 +253,6 @@ private fun CardCluster(today: TodaySky?, todayUnavailable: Boolean) {
 @Composable
 private fun ClusterCards(today: TodaySky?, todayUnavailable: Boolean) {
     FloatCard(
-        Modifier.width(178.dp),
         spacing = 6.dp,
     ) {
         if (today != null) {
@@ -248,7 +284,6 @@ private fun ClusterCards(today: TodaySky?, todayUnavailable: Boolean) {
     }
 
     FloatCard(
-        Modifier.width(168.dp),
         spacing = 10.dp,
     ) {
         Text(stringResource(R.string.landing_traditions_title), style = MaterialTheme.typography.titleSmall)
@@ -271,9 +306,7 @@ private fun ClusterCards(today: TodaySky?, todayUnavailable: Boolean) {
     }
 
     FloatCard(
-        Modifier.width(170.dp),
         spacing = 4.dp,
-        padding = 12.dp,
     ) {
         Row(
             Modifier.fillMaxWidth(),
@@ -330,7 +363,7 @@ private fun TraditionCoins() {
                 .border(1.5.dp, CardWhite, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            Text(initials, color = CardWhite, style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.5.sp, fontFamily = GeistMono))
+            Text(initials, color = CardWhite, style = MaterialTheme.typography.labelSmall.copy(fontSize = discText(8.5.dp), lineHeight = discText(14.dp), fontFamily = GeistMono))
         }
     }
 }
@@ -348,7 +381,7 @@ private fun ProofRow(modifier: Modifier = Modifier) {
                     .border(1.dp, Hairline, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(glyph, fontSize = 14.sp, color = Ink)
+                Text(glyph, fontSize = discText(14.dp), lineHeight = discText(20.dp), color = Ink)
             }
         }
         Text(

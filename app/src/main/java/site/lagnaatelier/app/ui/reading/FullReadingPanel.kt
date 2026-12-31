@@ -1,13 +1,12 @@
 package site.lagnaatelier.app.ui.reading
 
+import site.lagnaatelier.app.ui.components.ChipRow
 import androidx.annotation.StringRes
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -55,7 +54,7 @@ internal fun FullReadingPanel(findings: List<FullFinding>, ui: FullReadingUi, on
     Panel {
         SectionHead(stringResource(R.string.full_title), subtitle = stringResource(R.string.full_subtitle, findings.size))
         if (filters.size > 2) {
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ChipRow {
                 filters.forEach { option ->
                     LiquidChip(
                         text = stringResource(option.label),

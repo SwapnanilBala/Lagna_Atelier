@@ -1,5 +1,7 @@
 package site.lagnaatelier.app.ui.reading
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import site.lagnaatelier.app.ui.components.TileRow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.platform.LocalConfiguration
@@ -429,11 +431,11 @@ private fun ProgressLine(fraction: Float) {
 @Composable
 private fun FactTiles(chart: ChartSummary) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        TileRow {
             FactTile(stringResource(R.string.reading_fact_lagna), signName(chart.ascendant), formatDegree(chart.ascendantDegree))
             FactTile(stringResource(R.string.reading_fact_moon), signName(chart.moonSign), formatDegree(chart.moonDegree))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        TileRow {
             FactTile(
                 stringResource(R.string.reading_fact_nakshatra),
                 nakshatraName(chart.nakshatra),
@@ -454,6 +456,7 @@ private fun RowScope.FactTile(label: String, value: String, meta: String) {
     Column(
         Modifier
             .weight(1f)
+            .fillMaxHeight()
             .background(CardWhite, shape)
             .border(1.dp, Hairline, shape)
             .padding(horizontal = 12.dp, vertical = 11.dp),
@@ -468,7 +471,7 @@ private fun RowScope.FactTile(label: String, value: String, meta: String) {
 @Composable
 private fun PanelHead(title: String, trailing: @Composable () -> Unit) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-        Text(title, style = MaterialTheme.typography.titleMedium)
+        Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f, fill = false))
         trailing()
     }
 }
