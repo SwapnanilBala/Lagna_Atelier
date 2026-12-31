@@ -65,9 +65,11 @@ android {
     buildTypes {
         release {
             signingConfigs.findByName("release")?.let { signingConfig = it }
+            // The whole app, with no packageScope: limited to the androidx and kotlin
+            // packages, R8 split a Kotlin class from its parent and every release
+            // build crashed on launch (IllegalAccessError).
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
     }
