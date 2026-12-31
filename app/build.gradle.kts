@@ -40,7 +40,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "site.lagnaatelier.app"
+        applicationId = "site.lagnaatelierswap.app"
         minSdk = 28
         targetSdk = 37
         versionCode = 1

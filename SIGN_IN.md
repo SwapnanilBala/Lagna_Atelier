@@ -7,7 +7,7 @@ phone. The plan as written follows, unchanged except where a note says so.
 ## What you still have to do
 
 1. **Google Cloud Console**, same project as the web client: make the
-   Android OAuth clients described in 1.1 (package `site.lagnaatelier.app`,
+   Android OAuth clients described in 1.1 (package `site.lagnaatelierswap.app`,
    the debug SHA-1, later the release and Play app-signing SHA-1s). No new
    web client, and nothing secret comes out of this step.
 2. **Vercel**, Production (and Preview if you test there): add
@@ -125,7 +125,7 @@ because `auth_identities` is keyed on `sub`.
 1. Go to Google Cloud Console → **APIs & Services → Credentials → Create
    credentials → OAuth client ID**.
 2. For application type, choose **Android**.
-3. Package name: `site.lagnaatelier.app`
+3. Package name: `site.lagnaatelierswap.app`
 4. SHA-1 certificate fingerprint: the **debug** fingerprint (command below).
 5. Create it. Then make a **second** Android client with the same package name
    and the **release** fingerprint. If the app goes out through Google Play

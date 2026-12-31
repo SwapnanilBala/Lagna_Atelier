@@ -19,6 +19,6 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("site.lagnaatelier.app", appContext.packageName)
+        assertEquals("site.lagnaatelierswap.app", appContext.packageName)
     }
 }
