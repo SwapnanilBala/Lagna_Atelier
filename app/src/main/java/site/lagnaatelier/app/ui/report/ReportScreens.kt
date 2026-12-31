@@ -68,6 +68,8 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import site.lagnaatelier.app.R
+import site.lagnaatelier.app.data.ReadingReports
+import site.lagnaatelier.app.data.ReportSurface
 import site.lagnaatelier.app.data.AppDates
 import site.lagnaatelier.app.data.ChartSummary
 import site.lagnaatelier.app.data.report.ReportApi
@@ -80,6 +82,7 @@ import site.lagnaatelier.app.ui.components.Glow
 import site.lagnaatelier.app.ui.components.GlowBehind
 import site.lagnaatelier.app.ui.components.LiquidIcons
 import site.lagnaatelier.app.ui.components.Panel
+import site.lagnaatelier.app.ui.components.ReportReading
 import site.lagnaatelier.app.ui.components.PillButton
 import site.lagnaatelier.app.ui.components.TickBadge
 import site.lagnaatelier.app.ui.theme.CardShadow
@@ -405,6 +408,16 @@ internal fun ReadyScreen(state: ReportState.Ready, chart: ChartSummary, onBack: 
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 PillButton(stringResource(R.string.report_open), onClick = { openPdf(context, state.file, noViewer) })
                 GhostChip(stringResource(R.string.report_share), onClick = { sharePdf(context, state.file, chooserTitle, subject) })
+            }
+
+            (state.prose as? ReportApi.ProseResult.Written)?.let { written ->
+                val text = remember(written) {
+                    ReadingReports.join(
+                        listOf(written.prose.introduction) + written.prose.preface +
+                            written.prose.chapters.map { (listOf(it.opening) + it.narrative).joinToString("\n") },
+                    )
+                }
+                ReportReading(ReportSurface.PdfReport, text)
             }
 
             (state.prose as? ReportApi.ProseResult.Unavailable)?.let { unavailable ->

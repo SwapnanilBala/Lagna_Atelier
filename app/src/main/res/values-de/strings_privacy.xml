@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Privacy, deleting the account, and reporting a generated reading. -->
+<resources>
+    <string name="privacy_title">Datenschutz und deine Daten</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="privacy_policy_note">Was wir erheben, wer es erhält und wie lange es gespeichert wird.</string>
+    <string name="privacy_delete">Konto löschen</string>
+    <string name="privacy_delete_note">Entfernt dein Konto und alles, was darin gespeichert ist.</string>
+    <string name="privacy_delete_web_note">Öffnet die Webseite. Wenn du angemeldet bist, kannst du es auch hier löschen.</string>
+    <string name="privacy_delete_confirm_title">Konto löschen?</string>
+    <string name="privacy_delete_confirm">Dein Name, deine E-Mail-Adresse, deine Anmeldungen und alle im Konto gespeicherten Horoskope werden sofort gelöscht. Das lässt sich nicht rückgängig machen. Horoskope und Handlesungen auf diesem Telefon bleiben, bis du sie löschst.</string>
+    <string name="privacy_delete_keep">Behalten</string>
+    <string name="privacy_delete_yes">Konto löschen</string>
+    <string name="privacy_deleting">Konto wird gelöscht…</string>
+    <string name="privacy_delete_done">Dein Konto wurde gelöscht. Horoskope und Handlesungen auf diesem Telefon sind noch da.</string>
+    <string name="privacy_delete_failed">Das Konto konnte gerade nicht gelöscht werden. Bitte versuche es noch einmal.</string>
+    <string name="privacy_delete_offline">Wir konnten die Löschung nicht bestätigen. Prüfe deine Verbindung und versuche es noch einmal.</string>
+    <string name="privacy_delete_signed_out">Du warst bereits abgemeldet, daher wurde diesmal nichts gelöscht. Melde dich erneut an, um dein Konto zu prüfen.</string>
+    <string name="palm_photo_privacy">Dein Foto wird an unseren Server gesendet und von Claude, dem Modell von Anthropic, gelesen, ersatzweise von OpenAI. Wir speichern es dort nicht. Eine gespeicherte Lesung bleibt auf diesem Telefon.</string>
+    <string name="report_ai_written">Automatisch geschrieben</string>
+    <string name="report_ai_action">Melden</string>
+    <string name="report_ai_sent">Gemeldet. Danke.</string>
+    <string name="report_ai_title">Diese Lesung melden</string>
+    <string name="report_ai_offensive">Beleidigend oder hasserfüllt</string>
+    <string name="report_ai_harmful">Schädlicher oder gefährlicher Rat</string>
+    <string name="report_ai_wrong">Falsch oder irreführend</string>
+    <string name="report_ai_other">Etwas anderes</string>
+    <string name="report_ai_note">Möchtest du etwas ergänzen? (optional)</string>
+    <string name="report_ai_privacy">Der Text dieser Lesung wird mit deiner Meldung gesendet, deine Geburtsdaten nicht.</string>
+    <string name="report_ai_send">Senden</string>
+    <string name="report_ai_sending">Wird gesendet…</string>
+</resources>

@@ -14,6 +14,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -46,6 +47,7 @@ import site.lagnaatelier.app.ui.reading.ReadingScreen
 import site.lagnaatelier.app.ui.report.ReportOverlay
 import site.lagnaatelier.app.ui.report.rememberReportController
 import site.lagnaatelier.app.ui.theme.Canvas
+import site.lagnaatelier.app.ui.components.LocalReadingReports
 import site.lagnaatelier.app.ui.theme.LagnaAtelierTheme
 import site.lagnaatelier.app.ui.theme.isLiquidDark
 import site.lagnaatelier.app.ui.timing.TimingTab
@@ -74,7 +76,9 @@ class MainActivity : ComponentActivity() {
                     onDispose {}
                 }
                 Box(Modifier.fillMaxSize().background(Canvas)) {
-                    LagnaApp(model)
+                    CompositionLocalProvider(LocalReadingReports provides model.reports) {
+                        LagnaApp(model)
+                    }
                 }
             }
         }

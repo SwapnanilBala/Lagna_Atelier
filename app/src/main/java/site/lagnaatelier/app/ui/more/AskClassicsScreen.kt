@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import site.lagnaatelier.app.R
+import site.lagnaatelier.app.data.ReportSurface
 import site.lagnaatelier.app.data.lifeareas.AskAnswer
 import site.lagnaatelier.app.data.lifeareas.AskClassicsParser
 import site.lagnaatelier.app.ui.components.CardLabel
@@ -120,7 +121,7 @@ internal fun AskClassicsScreen(holder: MoreHolder, onBack: () -> Unit) {
 private fun Answer(answer: AskAnswer, stateKey: String, onRetry: (() -> Unit)?) {
     when (answer) {
         AskAnswer.Pending -> CardLabel(stringResource(R.string.more_ask_pending))
-        is AskAnswer.Ready -> ClassicalNoteBody(answer.reading, stateKey)
+        is AskAnswer.Ready -> ClassicalNoteBody(answer.reading, stateKey, ReportSurface.AskClassics)
         AskAnswer.Empty -> Quiet(stringResource(R.string.more_ask_empty))
         is AskAnswer.Refused -> Quiet(stringResource(answer.reason.message))
         is AskAnswer.Failed -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

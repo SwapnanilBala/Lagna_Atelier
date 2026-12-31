@@ -24,6 +24,7 @@ import site.lagnaatelier.app.data.ChartStore
 import site.lagnaatelier.app.data.ChartSummary
 import site.lagnaatelier.app.data.ErrorText
 import site.lagnaatelier.app.data.LagnaApi
+import site.lagnaatelier.app.data.ReadingReports
 import org.json.JSONObject
 import site.lagnaatelier.app.data.Place
 import site.lagnaatelier.app.data.PlaceOffsets
@@ -58,6 +59,9 @@ enum class PlaceStatus { Idle, Searching, Locating, Located, NotFound, Failed }
 class AppViewModel(application: Application, private val savedState: SavedStateHandle) : AndroidViewModel(application) {
     /* Shared with the feature screens (timing, palm, report) for their own calls. */
     val api = LagnaApi()
+
+    /** "Report this reading", wherever a generated one is shown. */
+    val reports = ReadingReports(api, "android/${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
 
     /* Charts saved on this phone; see data/ChartStore.kt. */
     val store = ChartStore(application)

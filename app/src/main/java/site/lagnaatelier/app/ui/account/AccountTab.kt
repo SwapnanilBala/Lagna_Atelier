@@ -38,8 +38,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -54,6 +56,7 @@ import site.lagnaatelier.app.data.Traditions
 import site.lagnaatelier.app.data.account.AccountSession
 import site.lagnaatelier.app.data.account.ChartSync
 import site.lagnaatelier.app.ui.components.CardLabel
+import site.lagnaatelier.app.ui.components.ChipRow
 import site.lagnaatelier.app.ui.components.FloatCard
 import site.lagnaatelier.app.ui.components.GhostChip
 import site.lagnaatelier.app.ui.components.GlowBehind
@@ -64,6 +67,9 @@ import site.lagnaatelier.app.ui.theme.GeistMono
 import site.lagnaatelier.app.ui.theme.Hairline
 import site.lagnaatelier.app.ui.theme.Ink
 import site.lagnaatelier.app.ui.theme.Muted
+
+/* A session is still there while it is being ended. */
+private val SIGNED_IN = setOf(AccountSession.Status.SignedIn, AccountSession.Status.SigningOut, AccountSession.Status.Deleting)
 
 /* How many saved charts the tab lists before "Manage". */
 private const val FIRST_SAVED = 3
@@ -103,7 +109,7 @@ fun AccountTab(
                 )
                 CardLabel(
                     stringResource(
-                        if (account.status == AccountSession.Status.SignedIn) R.string.accounts_status_signed_in
+                        if (account.status in SIGNED_IN) R.string.accounts_status_signed_in
                         else R.string.account_signed_out,
                     ),
                     Modifier.padding(bottom = 4.dp),
@@ -121,6 +127,7 @@ fun AccountTab(
         }
         item { SavedPanel(store, syncing = sync.active, onOpenSaved = onOpenSaved) }
         item { PreferencesPanel() }
+        item { PrivacyPanel(account) }
         item { AboutPanel(onHelp) }
     }
 }
@@ -129,7 +136,7 @@ fun AccountTab(
 private fun SignInCard(account: AccountSession) {
     val context = LocalContext.current
     val status = account.status
-    val signedIn = status == AccountSession.Status.SignedIn || status == AccountSession.Status.SigningOut
+    val signedIn = status in SIGNED_IN
     FloatCard(Modifier.fillMaxWidth(), spacing = 12.dp, padding = 16.dp) {
         Row(
             Modifier.fillMaxWidth(),
@@ -318,6 +325,76 @@ private fun PreferencesPanel() {
             traditionName(Traditions.DEFAULT_ENGINE_ID, fallback = ""),
             stringResource(R.string.account_new_charts_note),
         )
+    }
+}
+
+/*
+ * The privacy policy, and deleting the account: here when signed in, and by
+ * the web page when not, which also serves somebody who has lost this phone.
+ */
+@Composable
+private fun PrivacyPanel(account: AccountSession) {
+    val context = LocalContext.current
+    val failed = stringResource(R.string.account_website_failed)
+    val policy = stringResource(R.string.privacy_policy_url)
+    val deletePage = stringResource(R.string.privacy_delete_url)
+    var confirming by rememberSaveable { mutableStateOf(false) }
+    val deleting = account.status == AccountSession.Status.Deleting
+
+    Panel(Modifier.fillMaxWidth()) {
+        PanelHead(stringResource(R.string.privacy_title)) {}
+        Setting(
+            stringResource(R.string.privacy_policy),
+            "",
+            stringResource(R.string.privacy_policy_note),
+            icon = AccountIcons.External,
+            onClick = { openWebsite(context, policy, failed) },
+        )
+        HorizontalDivider(color = Hairline)
+        when {
+            deleting -> Text(stringResource(R.string.privacy_deleting), style = MaterialTheme.typography.bodyMedium, color = Muted)
+            account.status != AccountSession.Status.SignedIn -> Setting(
+                stringResource(R.string.privacy_delete),
+                "",
+                stringResource(R.string.privacy_delete_web_note),
+                icon = AccountIcons.External,
+                onClick = { openWebsite(context, deletePage, failed) },
+            )
+            confirming -> {
+                Text(
+                    stringResource(R.string.privacy_delete_confirm_title),
+                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 14.sp),
+                    modifier = Modifier.semantics { heading() },
+                )
+                account.user?.email?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Ink) }
+                Text(stringResource(R.string.privacy_delete_confirm), style = MaterialTheme.typography.bodyMedium, color = Muted)
+                ChipRow {
+                    GhostChip(stringResource(R.string.privacy_delete_keep), onClick = { confirming = false })
+                    PillButton(
+                        stringResource(R.string.privacy_delete_yes),
+                        onClick = {
+                            confirming = false
+                            account.deleteAccount(context)
+                        },
+                    )
+                }
+            }
+            else -> Setting(
+                stringResource(R.string.privacy_delete),
+                "",
+                stringResource(R.string.privacy_delete_note),
+                icon = LiquidIcons.Chevron,
+                onClick = { confirming = true },
+            )
+        }
+        account.deletion?.let {
+            Text(
+                stringResource(it),
+                style = MaterialTheme.typography.bodySmall,
+                color = Ink,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
     }
 }
 

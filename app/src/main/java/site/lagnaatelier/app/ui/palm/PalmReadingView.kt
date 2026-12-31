@@ -45,6 +45,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import site.lagnaatelier.app.R
+import site.lagnaatelier.app.data.ReadingReports
+import site.lagnaatelier.app.data.ReportSurface
 import site.lagnaatelier.app.data.palm.Correlation
 import site.lagnaatelier.app.data.palm.LineKey
 import site.lagnaatelier.app.data.palm.PalmCopyGuard
@@ -58,6 +60,7 @@ import site.lagnaatelier.app.ui.components.GlowBehind
 import site.lagnaatelier.app.ui.components.LiquidIcons
 import site.lagnaatelier.app.ui.components.LiquidTextField
 import site.lagnaatelier.app.ui.components.Panel
+import site.lagnaatelier.app.ui.components.ReportReading
 import site.lagnaatelier.app.ui.components.PillButton
 import site.lagnaatelier.app.ui.components.TickBadge
 import site.lagnaatelier.app.ui.theme.Canvas
@@ -97,6 +100,7 @@ internal fun PalmReadingView(model: PalmModel, shown: ShownReading, canAsk: Bool
                 item { MountsPanel(reading) }
             }
             item { MorePanel(reading) }
+            item { ReportReading(ReportSurface.PalmReading, palmReadingText(reading), Modifier.padding(horizontal = 4.dp)) }
             item { AskPanel(model, canAsk, onAsk) }
             model.saveError?.let { item { Note(it, error = true) } }
         }
@@ -247,6 +251,33 @@ private fun CorrelationRow(correlation: Correlation) {
     }
 }
 
+/** The reading's words as the panels show them, for a report. */
+private fun palmReadingText(reading: PalmReading): String = ReadingReports.join(
+    (
+        listOf(reading.overallSummary, reading.dominantHandNote) +
+            LineKey.entries.mapNotNull { key -> reading.lines[key]?.let { it.interpretation.ifEmpty { it.description } } } +
+            listOf(
+                reading.mounts.interpretation,
+                reading.trajectory.currentPhase,
+                reading.trajectory.nearFuture,
+                reading.trajectory.longTermPath,
+                reading.trajectory.challenges,
+                reading.trajectory.opportunities,
+                reading.career.naturalTalents,
+                reading.career.careerDirection,
+                reading.career.purposeAlignment,
+                reading.relationships.emotionalState,
+                reading.relationships.relationshipDynamics,
+                reading.relationships.connectionStyle,
+                reading.fingers.observation,
+                reading.fingers.interpretation,
+                reading.markings.interpretation,
+                reading.dashaRelevance?.summary.orEmpty(),
+                reading.guidance,
+            )
+        ).map(PalmCopyGuard::clean),
+)
+
 /* The rest of the reading, folded: trajectory, work, relationships, fingers, markings, the dasha lens and guidance. */
 @Composable
 private fun MorePanel(reading: PalmReading) {
@@ -321,6 +352,8 @@ private fun AskPanel(model: PalmModel, canAsk: Boolean, onAsk: (String) -> Unit)
                 )
             }
         }
+        val answers = turns.filter { it.role != QaRole.User }.map { PalmCopyGuard.clean(it.content) }
+        ReportReading(ReportSurface.PalmAnswer, ReadingReports.join(answers))
         if (model.asking) Note(stringResource(R.string.palm_qa_thinking))
 
         if (!canAsk) {

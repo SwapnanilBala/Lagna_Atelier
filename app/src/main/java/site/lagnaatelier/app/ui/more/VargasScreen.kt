@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import site.lagnaatelier.app.R
+import site.lagnaatelier.app.data.ReportSurface
 import site.lagnaatelier.app.data.ErrorText
 import site.lagnaatelier.app.data.vargas.KeyVarga
 import site.lagnaatelier.app.data.vargas.Varga
@@ -38,6 +39,7 @@ import site.lagnaatelier.app.ui.components.CardLabel
 import site.lagnaatelier.app.ui.components.GhostChip
 import site.lagnaatelier.app.ui.components.LiquidChip
 import site.lagnaatelier.app.ui.components.Panel
+import site.lagnaatelier.app.ui.components.ReportReading
 import site.lagnaatelier.app.ui.reading.RasiChart
 import site.lagnaatelier.app.ui.reading.pointName
 import site.lagnaatelier.app.ui.reading.signName
@@ -213,6 +215,7 @@ private fun NotePanel(division: Int, holder: MoreHolder) {
                 if (note != null) {
                     Text(note, style = MaterialTheme.typography.bodyMedium)
                     Text(stringResource(R.string.more_varga_note_after), style = MaterialTheme.typography.bodySmall, color = Muted)
+                    ReportReading(ReportSurface.VargaNote, note)
                 } else {
                     Text(stringResource(R.string.more_varga_note_missing), style = MaterialTheme.typography.bodyMedium, color = Muted)
                 }

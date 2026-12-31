@@ -28,6 +28,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import site.lagnaatelier.app.R
+import site.lagnaatelier.app.data.ReportSurface
 import site.lagnaatelier.app.data.ErrorText
 import site.lagnaatelier.app.data.LagnaApi
 import site.lagnaatelier.app.data.ReadingLanguage
@@ -41,6 +42,7 @@ import site.lagnaatelier.app.ui.components.CardLabel
 import site.lagnaatelier.app.ui.components.CitedParagraph
 import site.lagnaatelier.app.ui.components.CitedRun
 import site.lagnaatelier.app.ui.components.GhostChip
+import site.lagnaatelier.app.ui.components.ReportReading
 import site.lagnaatelier.app.ui.theme.Hairline
 import site.lagnaatelier.app.ui.theme.Muted
 
@@ -114,6 +116,7 @@ private fun ClassicalNoteBody(reading: ClassicalReading) {
         reading.sources.forEach { SourceRow(it) }
     }
     Legend(stringResource(R.string.classics_credit))
+    ReportReading(ReportSurface.YogaClassics, reading.paragraphs().joinToString("\n") { pieces -> pieces.joinToString("") { it.text } })
 }
 
 @Composable

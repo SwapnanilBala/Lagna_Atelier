@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import site.lagnaatelier.app.R
+import site.lagnaatelier.app.data.ReportSurface
 import site.lagnaatelier.app.data.periods.ClassicalReading
 import site.lagnaatelier.app.data.periods.LifeShift
 import site.lagnaatelier.app.data.periods.LifeShifts
@@ -145,7 +146,7 @@ private fun ChapterCard(shift: LifeShift, reading: ClassicalReading?, writing: B
             Meta(stringResource(R.string.chapters_window, LifeShifts.windowLabel(shift)))
         }
         when {
-            reading != null -> ClassicalReadingView(reading)
+            reading != null -> ClassicalReadingView(reading, ReportSurface.LifeChapter)
             writing -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 CardLabel(stringResource(R.string.chapters_writing))
                 /* The short version, dimmed, until the reading lands. */

@@ -38,7 +38,7 @@ class AccountSession(
     private val onSignedOut: () -> Unit = {},
     private val io: CoroutineDispatcher = Dispatchers.IO,
 ) {
-    enum class Status { Checking, NotSetUp, SignedOut, SigningIn, SignedIn, SigningOut }
+    enum class Status { Checking, NotSetUp, SignedOut, SigningIn, SignedIn, SigningOut, Deleting }
 
     var status by mutableStateOf(if (serverClientId.isBlank()) Status.NotSetUp else Status.Checking)
         private set
@@ -54,6 +54,11 @@ class AccountSession(
     /** A sentence for the sign-in card after something went wrong; null when nothing did. */
     @get:StringRes
     var message by mutableStateOf<Int?>(null)
+        private set
+
+    /** How deleting the account went, for the panel that offers it; null when nobody has tried. */
+    @get:StringRes
+    var deletion by mutableStateOf<Int?>(null)
         private set
 
     @Volatile
@@ -93,6 +98,7 @@ class AccountSession(
         if (status == Status.SigningIn || status == Status.SignedIn) return
         status = Status.SigningIn
         message = null
+        deletion = null
         scope.launch {
             try {
                 val nonce = api.nonce()
@@ -141,6 +147,42 @@ class AccountSession(
                 /* Ended here regardless. The server row expires on its own, and
                    "sign out everywhere" on the website ends it at once. */
             }
+            endLocally()
+            forgetChoice()
+        }
+    }
+
+    /**
+     * Deletes the account on the site, then ends the session here. The charts
+     * and palm readings saved on this phone stay: they are the reader's own
+     * copies. Unlike signing out, a failure leaves everything as it was, since
+     * the account may still be there.
+     */
+    fun deleteAccount(context: Context) = deleteAccountWith { tokens.forget(context) }
+
+    internal fun deleteAccountWith(forgetChoice: suspend () -> Unit) {
+        if (session == null || status != Status.SignedIn) return
+        status = Status.Deleting
+        deletion = null
+        scope.launch {
+            try {
+                api.deleteAccount()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (e is LagnaApi.ApiException && e.status == 401) {
+                    /* The session had already ended, so nothing was deleted by this. */
+                    deletion = R.string.privacy_delete_signed_out
+                    endLocally()
+                } else {
+                    /* ApiException is an IOException too: the site answered, and refused. */
+                    val offline = e is IOException && e !is LagnaApi.ApiException
+                    deletion = if (offline) R.string.privacy_delete_offline else R.string.privacy_delete_failed
+                    status = Status.SignedIn
+                }
+                return@launch
+            }
+            deletion = R.string.privacy_delete_done
             endLocally()
             forgetChoice()
         }

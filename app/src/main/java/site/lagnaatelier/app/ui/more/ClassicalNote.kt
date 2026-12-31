@@ -19,11 +19,13 @@ import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import site.lagnaatelier.app.R
+import site.lagnaatelier.app.data.ReportSurface
 import site.lagnaatelier.app.data.lifeareas.ClassicalReading
 import site.lagnaatelier.app.ui.components.CardLabel
 import site.lagnaatelier.app.ui.components.CitedParagraph
 import site.lagnaatelier.app.ui.components.CitedRun
 import site.lagnaatelier.app.ui.components.GhostChip
+import site.lagnaatelier.app.ui.components.ReportReading
 import site.lagnaatelier.app.ui.theme.Hairline
 import site.lagnaatelier.app.ui.theme.Muted
 
@@ -33,7 +35,7 @@ import site.lagnaatelier.app.ui.theme.Muted
  * as the books print them, with a credit for each book quoted.
  */
 @Composable
-internal fun ClassicalNoteBody(reading: ClassicalReading, stateKey: String) {
+internal fun ClassicalNoteBody(reading: ClassicalReading, stateKey: String, surface: ReportSurface) {
     var open by rememberSaveable(stateKey) { mutableStateOf(false) }
     val markStyle = SpanStyle(baselineShift = BaselineShift.Superscript, fontSize = 0.7.em, color = Muted)
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -72,5 +74,6 @@ internal fun ClassicalNoteBody(reading: ClassicalReading, stateKey: String) {
                 Text(stringResource(R.string.more_classics_credit_women), style = MaterialTheme.typography.bodySmall, color = Muted)
             }
         }
+        ReportReading(surface, reading.paragraphs().joinToString("\n") { pieces -> pieces.joinToString("") { it.text } })
     }
 }

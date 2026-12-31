@@ -19,6 +19,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import site.lagnaatelier.app.R
+import site.lagnaatelier.app.data.ReportSurface
 import site.lagnaatelier.app.data.ChartSummary
 import site.lagnaatelier.app.data.Period
 import site.lagnaatelier.app.data.dayMonthYear
@@ -31,6 +32,7 @@ import site.lagnaatelier.app.data.timing.TimingFormat
 import site.lagnaatelier.app.ui.components.CardLabel
 import site.lagnaatelier.app.ui.components.FloatCard
 import site.lagnaatelier.app.ui.components.GhostChip
+import site.lagnaatelier.app.ui.components.ReportReading
 import site.lagnaatelier.app.ui.reading.planetName
 import site.lagnaatelier.app.ui.theme.Hairline
 import site.lagnaatelier.app.ui.theme.Ink
@@ -70,6 +72,7 @@ private fun NowParagraph(state: Written<String?>?) {
         Written.Writing -> CardLabel(stringResource(R.string.periods_now_writing))
         is Written.Ready -> state.value?.let {
             Text(it, style = MaterialTheme.typography.bodyMedium, color = Ink)
+            ReportReading(ReportSurface.CurrentPeriod, it)
         }
         else -> Unit
     }

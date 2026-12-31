@@ -15,6 +15,7 @@ import java.time.Instant
  *   GET    /api/sync/charts                the account's charts
  *   POST   /api/sync/charts                keep a chart on the account (with consent)
  *   DELETE /api/sync/charts?chartId=       delete a chart's person from the account
+ *   DELETE /api/account?confirm=delete     delete the account and everything on it
  *
  * The session travels as LagnaApi's bearer header; nothing here puts a token
  * in a URL or a log line.
@@ -60,7 +61,14 @@ class AccountApi(private val api: LagnaApi) {
         api.deleteJson(CHARTS_PATH, mapOf("chartId" to chartId))
     }
 
+    /** Deletes the account and everything stored on it. Returns only when the site says it is gone. */
+    suspend fun deleteAccount() {
+        val answer = api.deleteJson(ACCOUNT_PATH, mapOf("confirm" to "delete"))
+        if (!JSONObject(answer).optBoolean("deleted")) throw BadAnswer("Not deleted")
+    }
+
     companion object {
+        const val ACCOUNT_PATH = "/api/account"
         const val NONCE_PATH = "/api/auth/google/android/nonce"
         const val SIGN_IN_PATH = "/api/auth/google/android"
         const val SESSION_PATH = "/api/auth/session"

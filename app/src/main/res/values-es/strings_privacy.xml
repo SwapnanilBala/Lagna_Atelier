@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Privacy, deleting the account, and reporting a generated reading. -->
+<resources>
+    <string name="privacy_title">Privacidad y tus datos</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="privacy_policy_note">Qué recopilamos, quién lo recibe y cuánto tiempo se conserva.</string>
+    <string name="privacy_delete">Eliminar cuenta</string>
+    <string name="privacy_delete_note">Elimina tu cuenta y todo lo guardado en ella.</string>
+    <string name="privacy_delete_web_note">Abre la página web. Si inicias sesión, también puedes eliminarla aquí.</string>
+    <string name="privacy_delete_confirm_title">¿Eliminar tu cuenta?</string>
+    <string name="privacy_delete_confirm">Tu nombre, tu correo, tus inicios de sesión y todas las cartas guardadas en tu cuenta se eliminan de inmediato. No se puede deshacer. Las cartas y lecturas de la mano guardadas en este teléfono se quedan hasta que las elimines.</string>
+    <string name="privacy_delete_keep">Conservarla</string>
+    <string name="privacy_delete_yes">Eliminar cuenta</string>
+    <string name="privacy_deleting">Eliminando tu cuenta…</string>
+    <string name="privacy_delete_done">Tu cuenta se ha eliminado. Las cartas y lecturas de la mano guardadas en este teléfono siguen aquí.</string>
+    <string name="privacy_delete_failed">No se pudo eliminar la cuenta en este momento. Inténtalo de nuevo.</string>
+    <string name="privacy_delete_offline">No pudimos confirmar la eliminación. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="privacy_delete_signed_out">Tu sesión ya estaba cerrada, así que esta vez no se eliminó nada. Inicia sesión de nuevo para comprobar tu cuenta.</string>
+    <string name="palm_photo_privacy">Tu foto se envía a nuestro servidor y la lee Claude, el modelo de Anthropic, con OpenAI como respaldo. No la guardamos allí. Una lectura que guardes se queda en este teléfono.</string>
+    <string name="report_ai_written">Escrito automáticamente</string>
+    <string name="report_ai_action">Denunciar</string>
+    <string name="report_ai_sent">Denunciado. Gracias.</string>
+    <string name="report_ai_title">Denunciar esta lectura</string>
+    <string name="report_ai_offensive">Ofensivo o de odio</string>
+    <string name="report_ai_harmful">Consejo dañino o peligroso</string>
+    <string name="report_ai_wrong">Incorrecto o engañoso</string>
+    <string name="report_ai_other">Otra cosa</string>
+    <string name="report_ai_note">¿Algo que añadir? (opcional)</string>
+    <string name="report_ai_privacy">El texto de esta lectura se envía con tu denuncia. Tus datos de nacimiento no.</string>
+    <string name="report_ai_send">Enviar</string>
+    <string name="report_ai_sending">Enviando…</string>
+</resources>

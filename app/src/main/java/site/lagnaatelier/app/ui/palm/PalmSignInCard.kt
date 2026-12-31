@@ -34,7 +34,7 @@ import site.lagnaatelier.app.ui.theme.Muted
  * that carried the token signs the account out by itself.
  */
 internal fun palmNeedsSignIn(status: AccountSession.Status, sessionEnded: Boolean): Boolean = when (status) {
-    AccountSession.Status.SignedIn, AccountSession.Status.SigningOut -> false
+    AccountSession.Status.SignedIn, AccountSession.Status.SigningOut, AccountSession.Status.Deleting -> false
     AccountSession.Status.Checking -> sessionEnded
     AccountSession.Status.NotSetUp, AccountSession.Status.SignedOut, AccountSession.Status.SigningIn -> true
 }

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Privacy, deleting the account, and reporting a generated reading. -->
+<resources>
+    <string name="privacy_title">गोपनीयता और आपका डेटा</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
+    <string name="privacy_policy_note">हम क्या लेते हैं, वह किसे मिलता है और कितने समय तक रखा जाता है।</string>
+    <string name="privacy_delete">खाता हटाएँ</string>
+    <string name="privacy_delete_note">आपका खाता और उसमें रखी हर चीज़ हटाता है।</string>
+    <string name="privacy_delete_web_note">वेब पेज खोलता है। साइन इन करके आप इसे यहाँ भी हटा सकते हैं।</string>
+    <string name="privacy_delete_confirm_title">अपना खाता हटाएँ?</string>
+    <string name="privacy_delete_confirm">आपका नाम, ईमेल, साइन-इन और खाते में रखी हर कुंडली तुरंत हटा दी जाती है। इसे वापस नहीं लाया जा सकता। इस फ़ोन पर सहेजी कुंडलियाँ और हस्तरेखा पाठ तब तक रहेंगे जब तक आप उन्हें न हटाएँ।</string>
+    <string name="privacy_delete_keep">रहने दें</string>
+    <string name="privacy_delete_yes">खाता हटाएँ</string>
+    <string name="privacy_deleting">आपका खाता हटाया जा रहा है…</string>
+    <string name="privacy_delete_done">आपका खाता हटा दिया गया है। इस फ़ोन पर सहेजी कुंडलियाँ और हस्तरेखा पाठ अब भी यहीं हैं।</string>
+    <string name="privacy_delete_failed">खाता अभी हटाया नहीं जा सका। कृपया फिर से कोशिश करें।</string>
+    <string name="privacy_delete_offline">हटाए जाने की पुष्टि नहीं हो सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="privacy_delete_signed_out">आप पहले ही साइन आउट हो चुके थे, इसलिए इस बार कुछ नहीं हटाया गया। अपना खाता जाँचने के लिए फिर से साइन इन करें।</string>
+    <string name="palm_photo_privacy">आपकी फ़ोटो हमारे सर्वर पर भेजी जाती है और Anthropic का मॉडल Claude उसे पढ़ता है, ज़रूरत पड़ने पर OpenAI। हम उसे वहाँ नहीं रखते। सहेजा गया पाठ इसी फ़ोन पर रहता है।</string>
+    <string name="report_ai_written">अपने आप लिखा गया</string>
+    <string name="report_ai_action">शिकायत करें</string>
+    <string name="report_ai_sent">शिकायत भेज दी गई। धन्यवाद।</string>
+    <string name="report_ai_title">इस पाठ की शिकायत करें</string>
+    <string name="report_ai_offensive">अपमानजनक या नफ़रत भरा</string>
+    <string name="report_ai_harmful">हानिकारक या ख़तरनाक सलाह</string>
+    <string name="report_ai_wrong">ग़लत या भ्रामक</string>
+    <string name="report_ai_other">कुछ और</string>
+    <string name="report_ai_note">कुछ और बताना है? (वैकल्पिक)</string>
+    <string name="report_ai_privacy">इस पाठ के शब्द आपकी शिकायत के साथ भेजे जाते हैं। आपका जन्म विवरण नहीं।</string>
+    <string name="report_ai_send">भेजें</string>
+    <string name="report_ai_sending">भेजा जा रहा है…</string>
+</resources>

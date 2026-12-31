@@ -121,6 +121,8 @@ internal fun PalmCaptureView(
                         Analysing(model.analysingSince ?: 0L)
                     } else {
                         Actions(model, onTakePhoto, onChoosePhoto, onAnalyse)
+                        /* Said where the photo is taken, before it is sent, not only in the policy. */
+                        Note(stringResource(R.string.palm_photo_privacy))
                     }
                     model.captureError?.let { Note(it, error = true) }
                     if (model.shown != null && !analysing) {

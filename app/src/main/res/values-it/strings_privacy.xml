@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Privacy, deleting the account, and reporting a generated reading. -->
+<resources>
+    <string name="privacy_title">Privacy e i tuoi dati</string>
+    <string name="privacy_policy">Informativa sulla privacy</string>
+    <string name="privacy_policy_note">Che cosa raccogliamo, chi lo riceve e per quanto tempo viene conservato.</string>
+    <string name="privacy_delete">Elimina account</string>
+    <string name="privacy_delete_note">Rimuove il tuo account e tutto ciò che vi è salvato.</string>
+    <string name="privacy_delete_web_note">Apre la pagina web. Se accedi, puoi eliminarlo anche qui.</string>
+    <string name="privacy_delete_confirm_title">Eliminare il tuo account?</string>
+    <string name="privacy_delete_confirm">Il tuo nome, la tua email, i tuoi accessi e tutti i temi salvati sul tuo account vengono eliminati subito. L’operazione è irreversibile. I temi e le letture della mano salvati su questo telefono restano finché non li elimini.</string>
+    <string name="privacy_delete_keep">Mantienilo</string>
+    <string name="privacy_delete_yes">Elimina account</string>
+    <string name="privacy_deleting">Eliminazione dell’account…</string>
+    <string name="privacy_delete_done">Il tuo account è stato eliminato. I temi e le letture della mano salvati su questo telefono sono ancora qui.</string>
+    <string name="privacy_delete_failed">Non è stato possibile eliminare l’account in questo momento. Riprova.</string>
+    <string name="privacy_delete_offline">Non siamo riusciti a confermare l’eliminazione. Controlla la connessione e riprova.</string>
+    <string name="privacy_delete_signed_out">Avevi già effettuato l’uscita, quindi questa volta non è stato eliminato nulla. Accedi di nuovo per controllare il tuo account.</string>
+    <string name="palm_photo_privacy">La tua foto viene inviata al nostro server e letta da Claude, il modello di Anthropic, con OpenAI come riserva. Lì non la conserviamo. Una lettura che salvi resta su questo telefono.</string>
+    <string name="report_ai_written">Scritto automaticamente</string>
+    <string name="report_ai_action">Segnala</string>
+    <string name="report_ai_sent">Segnalato. Grazie.</string>
+    <string name="report_ai_title">Segnala questa lettura</string>
+    <string name="report_ai_offensive">Offensivo o che incita all’odio</string>
+    <string name="report_ai_harmful">Consiglio dannoso o pericoloso</string>
+    <string name="report_ai_wrong">Errato o fuorviante</string>
+    <string name="report_ai_other">Altro</string>
+    <string name="report_ai_note">Vuoi aggiungere qualcosa? (facoltativo)</string>
+    <string name="report_ai_privacy">Il testo di questa lettura viene inviato con la segnalazione. I tuoi dati di nascita no.</string>
+    <string name="report_ai_send">Invia</string>
+    <string name="report_ai_sending">Invio…</string>
+</resources>

@@ -17,11 +17,13 @@ import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import site.lagnaatelier.app.R
+import site.lagnaatelier.app.data.ReportSurface
 import site.lagnaatelier.app.data.periods.ClassicalReading
 import site.lagnaatelier.app.data.periods.ClassicalSource
 import site.lagnaatelier.app.ui.components.CardLabel
 import site.lagnaatelier.app.ui.components.CitedParagraph
 import site.lagnaatelier.app.ui.components.CitedRun
+import site.lagnaatelier.app.ui.components.ReportReading
 import site.lagnaatelier.app.ui.theme.Ink
 import site.lagnaatelier.app.ui.theme.Muted
 
@@ -32,7 +34,7 @@ import site.lagnaatelier.app.ui.theme.Muted
  * link, closed at first, and the credit for each book the reading quotes.
  */
 @Composable
-internal fun ClassicalReadingView(reading: ClassicalReading, modifier: Modifier = Modifier) {
+internal fun ClassicalReadingView(reading: ClassicalReading, surface: ReportSurface, modifier: Modifier = Modifier) {
     var showSources by rememberSaveable(reading) { mutableStateOf(false) }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         reading.paragraphs().forEach { pieces ->
@@ -57,6 +59,7 @@ internal fun ClassicalReadingView(reading: ClassicalReading, modifier: Modifier 
                 if (reading.quotesStrijataka) Meta(stringResource(R.string.periods_credit_strijataka))
             }
         }
+        ReportReading(surface, reading.paragraphs().joinToString("\n") { pieces -> pieces.joinToString("") { it.text } })
     }
 }
 
@@ -92,7 +95,7 @@ internal fun WrittenState(
         Written.Writing -> CardLabel(pendingLabel)
         is Written.Ready -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             CardLabel(stringResource(R.string.periods_reading_kicker))
-            ClassicalReadingView(state.value)
+            ClassicalReadingView(state.value, ReportSurface.PeriodReading)
         }
         Written.Empty -> Text(
             stringResource(R.string.periods_reading_empty),

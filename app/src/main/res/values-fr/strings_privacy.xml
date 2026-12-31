@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Privacy, deleting the account, and reporting a generated reading. -->
+<resources>
+    <string name="privacy_title">Confidentialité et vos données</string>
+    <string name="privacy_policy">Politique de confidentialité</string>
+    <string name="privacy_policy_note">Ce que nous recueillons, qui le reçoit et combien de temps nous le gardons.</string>
+    <string name="privacy_delete">Supprimer le compte</string>
+    <string name="privacy_delete_note">Supprime votre compte et tout ce qui y est enregistré.</string>
+    <string name="privacy_delete_web_note">Ouvre la page web. Une fois connecté, vous pouvez aussi le supprimer ici.</string>
+    <string name="privacy_delete_confirm_title">Supprimer votre compte ?</string>
+    <string name="privacy_delete_confirm">Votre nom, votre e-mail, vos connexions et tous les thèmes enregistrés sur votre compte sont supprimés immédiatement. Cette action est irréversible. Les thèmes et lectures de la main enregistrés sur ce téléphone restent jusqu’à ce que vous les supprimiez.</string>
+    <string name="privacy_delete_keep">Le garder</string>
+    <string name="privacy_delete_yes">Supprimer le compte</string>
+    <string name="privacy_deleting">Suppression du compte…</string>
+    <string name="privacy_delete_done">Votre compte a été supprimé. Les thèmes et lectures de la main enregistrés sur ce téléphone sont toujours là.</string>
+    <string name="privacy_delete_failed">Le compte n’a pas pu être supprimé pour le moment. Veuillez réessayer.</string>
+    <string name="privacy_delete_offline">Nous n’avons pas pu confirmer la suppression. Vérifiez votre connexion et réessayez.</string>
+    <string name="privacy_delete_signed_out">Vous étiez déjà déconnecté : rien n’a été supprimé cette fois. Reconnectez-vous pour vérifier votre compte.</string>
+    <string name="palm_photo_privacy">Votre photo est envoyée à notre serveur et lue par Claude, le modèle d’Anthropic, avec OpenAI en secours. Nous ne l’y conservons pas. Une lecture que vous enregistrez reste sur ce téléphone.</string>
+    <string name="report_ai_written">Écrit automatiquement</string>
+    <string name="report_ai_action">Signaler</string>
+    <string name="report_ai_sent">Signalé. Merci.</string>
+    <string name="report_ai_title">Signaler cette lecture</string>
+    <string name="report_ai_offensive">Offensant ou haineux</string>
+    <string name="report_ai_harmful">Conseil nuisible ou dangereux</string>
+    <string name="report_ai_wrong">Faux ou trompeur</string>
+    <string name="report_ai_other">Autre chose</string>
+    <string name="report_ai_note">Quelque chose à ajouter ? (facultatif)</string>
+    <string name="report_ai_privacy">Le texte de cette lecture est envoyé avec votre signalement. Vos données de naissance ne le sont pas.</string>
+    <string name="report_ai_send">Envoyer</string>
+    <string name="report_ai_sending">Envoi…</string>
+</resources>

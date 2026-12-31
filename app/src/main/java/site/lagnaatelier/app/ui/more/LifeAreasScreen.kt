@@ -21,12 +21,14 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import site.lagnaatelier.app.R
+import site.lagnaatelier.app.data.ReportSurface
 import site.lagnaatelier.app.data.lifeareas.ClassicalReading
 import site.lagnaatelier.app.data.lifeareas.LifeArea
 import site.lagnaatelier.app.data.lifeareas.LifeAreaKey
 import site.lagnaatelier.app.ui.components.CardLabel
 import site.lagnaatelier.app.ui.components.GhostChip
 import site.lagnaatelier.app.ui.components.Panel
+import site.lagnaatelier.app.ui.components.ReportReading
 import site.lagnaatelier.app.ui.theme.Hairline
 import site.lagnaatelier.app.ui.theme.Ink
 import site.lagnaatelier.app.ui.theme.Muted
@@ -86,6 +88,7 @@ private fun AreaCard(area: LifeArea, rank: Int, total: Int, holder: MoreHolder) 
             style = MaterialTheme.typography.bodyMedium,
             color = if (brief == null && briefs == Fetch.Loading) Muted else Ink,
         )
+        if (brief != null) ReportReading(ReportSurface.LifeArea, brief)
         val standing = listOfNotNull(area.conclusion?.label, area.confirmation?.label).map { stringResource(it) }
         if (standing.isNotEmpty()) CardLabel(standing.joinToString(" · "))
 
@@ -137,7 +140,7 @@ private fun Classics(fetch: Fetch<Map<LifeAreaKey, ClassicalReading>>, area: Lif
         CardLabel(stringResource(R.string.more_classics_kicker))
         SubHead(stringResource(R.string.more_classics_heading))
         FetchState(fetch, stringResource(R.string.more_classics_pending), onRetry) {
-            if (reading != null) ClassicalNoteBody(reading, stateKey = "area-${area.key.name}")
+            if (reading != null) ClassicalNoteBody(reading, stateKey = "area-${area.key.name}", ReportSurface.LifeArea)
         }
     }
 }

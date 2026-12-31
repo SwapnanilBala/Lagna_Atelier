@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Privacy, deleting the account, and reporting a generated reading. -->
+<resources>
+    <string name="privacy_policy_url" translatable="false">https://lagnaatelier.site/privacy</string>
+    <string name="privacy_delete_url" translatable="false">https://lagnaatelier.site/delete-account</string>
+    <string name="privacy_title">Privacy and your data</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_policy_note">What we collect, who receives it and how long it is kept.</string>
+    <string name="privacy_delete">Delete account</string>
+    <string name="privacy_delete_note">Removes your account and everything stored on it.</string>
+    <string name="privacy_delete_web_note">Opens the web page. Signed in, you can also delete it here.</string>
+    <string name="privacy_delete_confirm_title">Delete your account?</string>
+    <string name="privacy_delete_confirm">Your name, email, sign-ins and every chart stored on your account are deleted straight away. This cannot be undone. Charts and palm readings saved on this phone stay until you delete them.</string>
+    <string name="privacy_delete_keep">Keep it</string>
+    <string name="privacy_delete_yes">Delete account</string>
+    <string name="privacy_deleting">Deleting your account…</string>
+    <string name="privacy_delete_done">Your account has been deleted. Charts and palm readings saved on this phone are still here.</string>
+    <string name="privacy_delete_failed">The account could not be deleted just now. Please try again.</string>
+    <string name="privacy_delete_offline">We could not confirm the deletion. Check your connection and try again.</string>
+    <string name="privacy_delete_signed_out">You were already signed out, so nothing was deleted this time. Sign in again to check your account.</string>
+    <string name="palm_photo_privacy">Your photo is sent to our server and read by Anthropic’s Claude model, with OpenAI as a backup. We don’t store it there. A reading you save stays on this phone.</string>
+    <string name="report_ai_written">Written automatically</string>
+    <string name="report_ai_action">Report</string>
+    <string name="report_ai_sent">Reported. Thank you.</string>
+    <string name="report_ai_title">Report this reading</string>
+    <string name="report_ai_offensive">Offensive or hateful</string>
+    <string name="report_ai_harmful">Harmful or dangerous advice</string>
+    <string name="report_ai_wrong">Wrong or misleading</string>
+    <string name="report_ai_other">Something else</string>
+    <string name="report_ai_note">Anything to add? (optional)</string>
+    <string name="report_ai_privacy">The text of this reading is sent with your report. Your birth details are not.</string>
+    <string name="report_ai_send">Send</string>
+    <string name="report_ai_sending">Sending…</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Privacy, deleting the account, and reporting a generated reading. -->
+<resources>
+    <string name="privacy_title">গোপনীয়তা ও আপনার তথ্য</string>
+    <string name="privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="privacy_policy_note">আমরা কী সংগ্রহ করি, কে তা পায় এবং কতদিন রাখা হয়।</string>
+    <string name="privacy_delete">অ্যাকাউন্ট মুছুন</string>
+    <string name="privacy_delete_note">আপনার অ্যাকাউন্ট ও তাতে রাখা সবকিছু মুছে দেয়।</string>
+    <string name="privacy_delete_web_note">ওয়েব পাতা খোলে। সাইন ইন করলে এখান থেকেও মুছতে পারেন।</string>
+    <string name="privacy_delete_confirm_title">আপনার অ্যাকাউন্ট মুছবেন?</string>
+    <string name="privacy_delete_confirm">আপনার নাম, ইমেল, সাইন-ইন এবং অ্যাকাউন্টে রাখা সব কুণ্ডলী সঙ্গে সঙ্গে মুছে ফেলা হয়। এটি ফেরানো যায় না। এই ফোনে সংরক্ষিত কুণ্ডলী ও হস্তরেখা পাঠ আপনি না মোছা পর্যন্ত থাকবে।</string>
+    <string name="privacy_delete_keep">রেখে দিন</string>
+    <string name="privacy_delete_yes">অ্যাকাউন্ট মুছুন</string>
+    <string name="privacy_deleting">আপনার অ্যাকাউন্ট মোছা হচ্ছে…</string>
+    <string name="privacy_delete_done">আপনার অ্যাকাউন্ট মুছে ফেলা হয়েছে। এই ফোনে সংরক্ষিত কুণ্ডলী ও হস্তরেখা পাঠ এখনও এখানে আছে।</string>
+    <string name="privacy_delete_failed">এই মুহূর্তে অ্যাকাউন্টটি মোছা গেল না। আবার চেষ্টা করুন।</string>
+    <string name="privacy_delete_offline">মোছা হয়েছে কি না নিশ্চিত করা গেল না। সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="privacy_delete_signed_out">আপনি আগেই সাইন আউট হয়ে গিয়েছিলেন, তাই এবার কিছু মোছা হয়নি। অ্যাকাউন্ট দেখতে আবার সাইন ইন করুন।</string>
+    <string name="palm_photo_privacy">আপনার ছবি আমাদের সার্ভারে পাঠানো হয় এবং Anthropic-এর মডেল Claude তা পড়ে, প্রয়োজনে OpenAI। আমরা সেখানে ছবিটি রাখি না। সংরক্ষিত পাঠ এই ফোনেই থাকে।</string>
+    <string name="report_ai_written">স্বয়ংক্রিয়ভাবে লেখা</string>
+    <string name="report_ai_action">অভিযোগ করুন</string>
+    <string name="report_ai_sent">অভিযোগ পাঠানো হয়েছে। ধন্যবাদ।</string>
+    <string name="report_ai_title">এই পাঠ নিয়ে অভিযোগ করুন</string>
+    <string name="report_ai_offensive">আপত্তিকর বা বিদ্বেষমূলক</string>
+    <string name="report_ai_harmful">ক্ষতিকর বা বিপজ্জনক পরামর্শ</string>
+    <string name="report_ai_wrong">ভুল বা বিভ্রান্তিকর</string>
+    <string name="report_ai_other">অন্য কিছু</string>
+    <string name="report_ai_note">আর কিছু বলার আছে? (ঐচ্ছিক)</string>
+    <string name="report_ai_privacy">এই পাঠের লেখা আপনার অভিযোগের সঙ্গে পাঠানো হয়। আপনার জন্মের তথ্য নয়।</string>
+    <string name="report_ai_send">পাঠান</string>
+    <string name="report_ai_sending">পাঠানো হচ্ছে…</string>
+</resources>

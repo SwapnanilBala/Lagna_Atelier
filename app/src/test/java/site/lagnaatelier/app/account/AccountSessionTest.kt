@@ -198,6 +198,67 @@ class AccountSessionTest {
     }
 
     @Test
+    fun deletingTheAccountConfirmsItWithTheSiteThenEndsTheSessionHere() {
+        siteSignsIn()
+        signIn()
+        site.on("DELETE /api/account", body = """{"deleted":true}""")
+        var forgot = false
+
+        session.deleteAccountWith { forgot = true }
+        settle()
+
+        val call = site.callsTo("DELETE /api/account").single()
+        assertEquals("confirm=delete", call.query)
+        assertEquals("Bearer $sessionToken", call.authorization)
+        assertEquals(R.string.privacy_delete_done, session.deletion)
+        assertEquals(AccountSession.Status.SignedOut, session.status)
+        assertNull(storage.value)
+        assertTrue(forgot)
+        assertEquals(1, signedOutCalls)
+    }
+
+    @Test
+    fun aFailedDeletionKeepsTheSessionAndSaysSo() {
+        siteSignsIn()
+        signIn()
+        site.on("DELETE /api/account", 503, """{"detail":"down"}""")
+
+        session.deleteAccountWith {}
+        settle()
+
+        assertEquals(R.string.privacy_delete_failed, session.deletion)
+        assertEquals(AccountSession.Status.SignedIn, session.status)
+        assertEquals(sessionToken, session.token)
+        assertEquals(0, signedOutCalls)
+    }
+
+    @Test
+    fun anAnswerThatDoesNotSayDeletedIsNotTakenAsOne() {
+        siteSignsIn()
+        signIn()
+        site.on("DELETE /api/account", body = "{}")
+
+        session.deleteAccountWith {}
+        settle()
+
+        assertEquals(R.string.privacy_delete_failed, session.deletion)
+        assertTrue(session.signedIn)
+    }
+
+    @Test
+    fun deletingWithAnEndedSessionNeverClaimsADeletion() {
+        siteSignsIn()
+        signIn()
+        site.on("DELETE /api/account", 401, """{"detail":"Sign in"}""")
+
+        session.deleteAccountWith {}
+        settle()
+
+        assertEquals(R.string.privacy_delete_signed_out, session.deletion)
+        assertEquals(AccountSession.Status.SignedOut, session.status)
+    }
+
+    @Test
     fun verifyEndsASessionTheSiteNoLongerKnows() = runBlocking {
         siteSignsIn()
         signIn()
