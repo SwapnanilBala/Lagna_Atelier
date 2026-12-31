@@ -17,3 +17,7 @@ local.properties
 # Android Studio settings and Kotlin caches are per machine
 /.idea/
 /.kotlin/
+
+# Signing keys never go in the repo
+*.jks
+*.keystore
